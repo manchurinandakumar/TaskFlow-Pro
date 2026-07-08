@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f1f5f9;
+  color:#1e293b;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#e2e8f0;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#2563eb;
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#1d4ed8;
+}
+
+/* Buttons */
+
+button{
+  transition:all .3s ease;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+/* Cards */
+
+.card{
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+/* Input */
+
+input,
+textarea{
+  transition:.3s;
+}
+
+input:focus,
+textarea:focus{
+  transform:scale(1.01);
+}
+
+/* Selection */
+
+::selection{
+  background:#2563eb;
+  color:white;
+}
+
+/* Animation */
+
+.fadeIn{
+  animation:fadeIn .5s ease-in-out;
+}
+
+@keyframes fadeIn{
+
+0%{
+opacity:0;
+transform:translateY(20px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+
+}
