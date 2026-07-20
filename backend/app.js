@@ -1,32 +1,44 @@
-const express = require("express");
+ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
-const path = require("path");
 const cors = require("cors");
 require("dotenv").config();
+
 const authRoutes = require("./routes/authRoutes");
 const taskRoutes = require("./routes/taskRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 
 app.use(express.json());
-app.use(cors());
 
-const mongoUrl = process.env.MONGODB_URL;
-mongoose.connect(mongoUrl, err => {
-  if (err) throw err;
-  console.log("Mongodb connected...");
-});
+// Allow requests from your Vercel frontend
+app.use(
+  cors({
+    origin: [
+      "https://task-flow-b7mp56sn7-nanda8.vercel.app",
+      "https://task-flow-pro-fawn.vercel.app",
+    ],
+    credentials: true,
+  })
+);
 
+// MongoDB Connection
+mongoose
+  .connect(process.env.MONGODB_URL)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
+
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/profile", profileRoutes);
 
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.resolve(__dirname, "../frontend/build")));
-  app.get("*", (req, res) => res.sendFile(path.resolve(__dirname, "../frontend/build/index.html")));
-}
+// Test Route
+app.get("/", (req, res) => {
+  res.send("🚀 TaskFlow Pro Backend is Running");
+});
 
-const port = process.env.PORT || 5000;
-app.listen(port, () => {
-  console.log(`Backend is running on port ${port}`);
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Backend is running on port ${PORT}`);
 });
